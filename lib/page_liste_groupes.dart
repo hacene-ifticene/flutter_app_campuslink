@@ -45,6 +45,20 @@ class _ListGroupesState extends State<ListGroupes> {
                     child: Text("Voir"),
                   ),
                   IconButton(
+                    icon: Icon(Icons.edit),
+                    onPressed: () async {
+                      final groupeModifie = await Navigator.push(
+                        context,
+                        MaterialPageRoute(builder: (context) => AjoutGroupePage(groupe: groupe)),
+                      );
+                      if (groupeModifie != null) {
+                        setState(() {
+                          groupes[index] = groupeModifie;
+                        });
+                      }
+                    },
+                  ),
+                  IconButton(
                     icon: Icon(Icons.delete),
                     onPressed: () {
                       setState(() {
