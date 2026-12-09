@@ -32,33 +32,46 @@ class _ListGroupesState extends State<ListGroupes> {
             child: ListTile(
               title: Text(groupe.nom, style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
               subtitle: Text(groupe.description),
-              trailing: ElevatedButton(
-                onPressed: () {
-                  Navigator.push(
-                    context,
-                    MaterialPageRoute(builder: (context) => DetailsGroupe(groupe: groupe)),
-                  );
-                },
-                child: Text("Voir"),
+              trailing: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  ElevatedButton(
+                    onPressed: () {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(builder: (context) => DetailsGroupe(groupe: groupe)),
+                      );
+                    },
+                    child: Text("Voir"),
+                  ),
+                  IconButton(
+                    icon: Icon(Icons.delete),
+                    onPressed: () {
+                      setState(() {
+                        groupes.removeAt(index);
+                      });
+                    },
+                  ),
+                ],
               ),
             ),
           );
         },
       ),
       floatingActionButton: FloatingActionButton(
-  onPressed: () async {
-    final nouveauGroupe = await Navigator.push(
-      context,
-      MaterialPageRoute(builder: (context) => AjoutGroupePage()),
-    );
-    if (nouveauGroupe != null) {
-      setState(() {
-        groupes.add(nouveauGroupe);
-      });
-    }
-  },
-  child: Icon(Icons.add),
-),
+        onPressed: () async {
+          final nouveauGroupe = await Navigator.push(
+            context,
+            MaterialPageRoute(builder: (context) => AjoutGroupePage()),
+          );
+          if (nouveauGroupe != null) {
+            setState(() {
+              groupes.add(nouveauGroupe);
+            });
+          }
+        },
+        child: Icon(Icons.add),
+      ),
     );
   }
 }
