@@ -15,6 +15,15 @@ class _AjoutGroupePageState extends State<AjoutGroupePage> {
   final descriptionController = TextEditingController();
 
   @override
+void initState() {
+  super.initState();
+  if (widget.groupe != null) {
+    nomController.text = widget.groupe!.nom;
+    descriptionController.text = widget.groupe!.description;
+  }
+}
+
+  @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(title: Text("Ajouter un groupe")),
