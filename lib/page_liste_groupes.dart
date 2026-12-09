@@ -2,10 +2,15 @@ import 'package:flutter/material.dart';
 import 'models/groupe.dart';
 import 'page_details_groupe.dart';
 
-class ListGroupes extends StatelessWidget {
+class ListGroupes extends StatefulWidget {
   const ListGroupes({super.key});
 
-  final List<Groupe> groupes = const [
+  @override
+  State<ListGroupes> createState() => _ListGroupesState();
+}
+
+class _ListGroupesState extends State<ListGroupes> {
+  List<Groupe> groupes = [
     Groupe(nom: "TSIQ", description: "Technique des systèmes informatiques"),
     Groupe(nom: "Éducation", description: "Programmes d'éducation"),
     Groupe(nom: "Soins infirmiers", description: "Sciences de la santé"),
