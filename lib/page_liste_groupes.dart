@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'models/groupe.dart';
 import 'page_details_groupe.dart';
+import 'page_ajout_groupe.dart';
 
 class ListGroupes extends StatefulWidget {
   const ListGroupes({super.key});
@@ -44,6 +45,20 @@ class _ListGroupesState extends State<ListGroupes> {
           );
         },
       ),
+      floatingActionButton: FloatingActionButton(
+  onPressed: () async {
+    final nouveauGroupe = await Navigator.push(
+      context,
+      MaterialPageRoute(builder: (context) => AjoutGroupePage()),
+    );
+    if (nouveauGroupe != null) {
+      setState(() {
+        groupes.add(nouveauGroupe);
+      });
+    }
+  },
+  child: Icon(Icons.add),
+),
     );
   }
 }
