@@ -2,7 +2,8 @@ import 'package:flutter/material.dart';
 import 'models/groupe.dart';
 
 class AjoutGroupePage extends StatefulWidget {
-  const AjoutGroupePage({super.key});
+  final Groupe? groupe;
+  const AjoutGroupePage({super.key, this.groupe});
 
   @override
   State<AjoutGroupePage> createState() => _AjoutGroupePageState();
